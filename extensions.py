@@ -19,8 +19,17 @@ class PartnerExtension(ModelExtension):
     def pre_create(self):
         if self.phone:
             from modules.base.models.partner import Partner
-            if Partner.objects.filter(phone=self.phone).exists():
-                raise ValidationError(f"A partner with phone '{self.phone}' already exists.")
+            existing = Partner.objects.filter(phone=self.phone).first()
+            if existing:
+                assigned = (
+                    existing.assigned_to
+                    or getattr(existing.leads.order_by('-created_at').first(), 'assigned_to', None)
+                )
+                if assigned:
+                    msg = f"A partner with phone '{self.phone}' already exists and is assigned to {assigned.name}."
+                else:
+                    msg = f"A partner with phone '{self.phone}' already exists."
+                raise ValidationError(msg)
 
 
     def post_save(self):
