@@ -5,7 +5,7 @@ partner_form_malek_batch = {
     "name": "Partner Form - Malek Batch",
     "model": "base.partner",
     "view_type": "form",
-    "priority": 20,
+    "priority": 21,
     "inherit_mode": "extension",
     "inherit_id": "base_partner_form_view",
     "module": "contacts",
